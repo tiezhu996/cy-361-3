@@ -1,4 +1,4 @@
-import type { FeatureItem, KpiItem, OperationRecord } from "../types";
+import type { FeatureItem, KpiItem, OperationRecord, Equipment, Reservation } from "../types";
 
 export const localFeatures: FeatureItem[] = [
   {
@@ -107,3 +107,134 @@ export const operationRecords: OperationRecord[] = [
     "priority": "中"
   }
 ];
+
+export const localEquipments: Equipment[] = [
+  {
+    id: 1,
+    name: "扫描电子显微镜",
+    code: "SEM-001",
+    location: "A栋301实验室",
+    status: "available",
+    description: "高分辨率场发射扫描电镜，支持表面形貌观察",
+  },
+  {
+    id: 2,
+    name: "X射线衍射仪",
+    code: "XRD-002",
+    location: "A栋302实验室",
+    status: "available",
+    description: "X射线多晶衍射仪，用于物相分析",
+  },
+  {
+    id: 3,
+    name: "傅里叶红外光谱仪",
+    code: "FTIR-003",
+    location: "B栋201实验室",
+    status: "available",
+    description: "傅里叶变换红外光谱仪，用于分子结构分析",
+  },
+  {
+    id: 4,
+    name: "紫外可见分光光度计",
+    code: "UV-004",
+    location: "B栋202实验室",
+    status: "available",
+    description: "双光束紫外可见分光光度计，用于定量分析",
+  },
+  {
+    id: 5,
+    name: "气相色谱质谱联用仪",
+    code: "GCMS-005",
+    location: "C栋101实验室",
+    status: "available",
+    description: "气相色谱-质谱联用仪，用于有机成分分析",
+  },
+  {
+    id: 6,
+    name: "核磁共振波谱仪",
+    code: "NMR-006",
+    location: "C栋102实验室",
+    status: "available",
+    description: "400MHz超导核磁共振波谱仪",
+  },
+];
+
+export const TIME_SLOTS = [
+  { key: "morning", label: "上午 09:00-12:00", startTime: "09:00", endTime: "12:00" },
+  { key: "afternoon", label: "下午 14:00-17:00", startTime: "14:00", endTime: "17:00" },
+  { key: "evening", label: "晚间 19:00-22:00", startTime: "19:00", endTime: "22:00" },
+];
+
+function getFutureDate(daysFromNow: number): string {
+  const date = new Date();
+  date.setDate(date.getDate() + daysFromNow);
+  return date.toISOString().split("T")[0];
+}
+
+export const localReservations: Reservation[] = [
+  {
+    id: 1,
+    userName: "张三",
+    userEmail: "zhangsan@edu.cn",
+    userPhone: "13800138001",
+    equipmentId: 1,
+    equipmentName: "扫描电子显微镜",
+    reservationDate: getFutureDate(1),
+    timeSlot: "morning",
+    timeSlotLabel: "上午 09:00-12:00",
+    purpose: "材料表面形貌观察",
+    status: "approved",
+    approver: "管理员",
+    approvedAt: new Date(Date.now() - 3600000).toISOString(),
+    createdAt: new Date(Date.now() - 7200000).toISOString(),
+  },
+  {
+    id: 2,
+    userName: "李四",
+    userEmail: "lisi@edu.cn",
+    userPhone: "13800138002",
+    equipmentId: 2,
+    equipmentName: "X射线衍射仪",
+    reservationDate: getFutureDate(1),
+    timeSlot: "afternoon",
+    timeSlotLabel: "下午 14:00-17:00",
+    purpose: "晶体结构分析",
+    status: "approved",
+    approver: "管理员",
+    approvedAt: new Date(Date.now() - 1800000).toISOString(),
+    createdAt: new Date(Date.now() - 5400000).toISOString(),
+  },
+  {
+    id: 3,
+    userName: "王五",
+    userEmail: "wangwu@edu.cn",
+    userPhone: "13800138003",
+    equipmentId: 1,
+    equipmentName: "扫描电子显微镜",
+    reservationDate: getFutureDate(2),
+    timeSlot: "morning",
+    timeSlotLabel: "上午 09:00-12:00",
+    purpose: "纳米颗粒表征",
+    status: "pending",
+    approver: "",
+    approvedAt: "",
+    createdAt: new Date(Date.now() - 900000).toISOString(),
+  },
+  {
+    id: 4,
+    userName: "赵六",
+    userEmail: "zhaoliu@edu.cn",
+    userPhone: "13800138004",
+    equipmentId: 3,
+    equipmentName: "傅里叶红外光谱仪",
+    reservationDate: getFutureDate(3),
+    timeSlot: "evening",
+    timeSlotLabel: "晚间 19:00-22:00",
+    purpose: "官能团分析",
+    status: "pending",
+    approver: "",
+    approvedAt: "",
+    createdAt: new Date(Date.now() - 600000).toISOString(),
+  },
+];
+
